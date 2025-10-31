@@ -1,0 +1,23 @@
+services:
+  spacetime:
+    build:
+      context: .
+      dockerfile: dockerfiles/spacetime.dockerfile
+    user: "1000"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./spacetime_data:/app/spacetime_data
+      - ./server:/app/server:ro
+    networks:
+      - colladraw-networks
+    restart: always 
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '0.5'
+
+networks:
+  colladraw-networks:
+    driver: bridge
